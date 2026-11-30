@@ -84,7 +84,7 @@ function updateProgressRing(scheduledTime, periodMinutes) {
   if (!period) return;
   const totalMs = period * 60 * 1000;
   const remainingMs = Math.max(0, scheduledTime - Date.now());
-  const progress = 1 - remainingMs / totalMs;
+  const progress = Math.min(1, Math.max(0, 1 - remainingMs / totalMs));
   document.documentElement.style.setProperty("--progress", progress);
 }
 
@@ -99,25 +99,6 @@ function stopCountdown() {
     clearInterval(countdownInterval);
     countdownInterval = null;
   }
-}
-
-function startCountdown() {
-  stopCountdown();
-  countdownInterval = setInterval(() => {
-    if (isDue || !currentPeriodMinutes) {
-      stopCountdown();
-      return;
-    }
-    chrome.alarms.get(ALARM_ID, (alarm) => {
-      if (isDue || !currentPeriodMinutes) {
-        stopCountdown();
-        return;
-      }
-      if (alarm) {
-        updateCountdown(alarm.scheduledTime, currentPeriodMinutes);
-      }
-    });
-  }, 1000);
 }
 
 function showIdleUI() {
@@ -153,46 +134,38 @@ function showDueMode() {
   document.documentElement.style.setProperty("--progress", 1);
 }
 
-function syncUIFromStorage() {
-  chrome.storage.local.get(["intervalMinutes", "alertPending"], (storage) => {
-    const intervalMinutes = validateMinutes(storage.intervalMinutes);
-    const { alertPending } = storage;
+let latestState = {};
+let renderVersion = 0;
 
-    if (intervalMinutes === null) {
-      showIdleUI();
-      return;
-    }
-
-    showActiveShell(intervalMinutes);
-
-    if (alertPending) {
+async function syncUIFromStorage() {
+  const version = ++renderVersion;
+  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes"]);
+  const minutes = validateMinutes(state.intervalMinutes);
+  if (minutes && !state.alertPending && !state.dueAt) {
+    state.dueAt = (await chrome.alarms.get(ALARM_ID))?.scheduledTime;
+  }
+  if (version !== renderVersion) return;
+  const previousFocus = document.activeElement;
+  latestState = state;
+  stopCountdown();
+  if (!minutes) {
+    showIdleUI();
+  } else {
+    showActiveShell(minutes);
+    if (state.alertPending) {
       showDueMode();
-      return;
-    }
-
-    chrome.alarms.get(ALARM_ID, (alarm) => {
+    } else {
       showCountdownMode();
-      if (alarm) {
-        updateCountdown(alarm.scheduledTime, intervalMinutes);
-        startCountdown();
-      } else {
-        timeEl.textContent = "0:00";
-        nextAtEl.textContent = "";
-        startCountdown();
+      if (state.dueAt) {
+        const tick = () => updateCountdown(state.dueAt, state.delayMinutes || minutes);
+        tick();
+        countdownInterval = setInterval(tick, 1000);
       }
-    });
-  });
-}
-
-function startReminder(minutes) {
-  chrome.runtime.sendMessage({
-    action: "setAlarm",
-    minutes,
-  });
-  showActiveShell(minutes);
-  showCountdownMode();
-  updateCountdown(Date.now() + minutes * 60 * 1000, minutes);
-  startCountdown();
+    }
+  }
+  if (previousFocus.closest(".hidden")) {
+    (minutes ? (state.alertPending ? ackBtn : countdownSectionEl.querySelector("h2")) : inputEl).focus();
+  }
 }
 
 function refreshDynamicText() {
@@ -204,18 +177,14 @@ function refreshDynamicText() {
   if (isDue) return;
   if (currentPeriodMinutes) {
     intervalInfoEl.textContent = t("repeatsEvery", currentPeriodMinutes);
-    chrome.alarms.get(ALARM_ID, (alarm) => {
-      if (alarm) {
-        nextAtEl.textContent = t("nextAt", formatClockTime(alarm.scheduledTime));
-      }
-    });
+    if (latestState.dueAt) updateCountdown(latestState.dueAt, latestState.delayMinutes);
   }
 }
 
 inputEl.addEventListener("input", () => {
   const minutes = validateMinutes(inputEl.value);
   setBtn.disabled = minutes === null;
-  if (inputEl.value !== "" && minutes === null) {
+  if ((inputEl.value !== "" || inputEl.validity.badInput) && minutes === null) {
     showError();
   } else {
     hideError();
@@ -247,7 +216,7 @@ setBtn.addEventListener("click", () => {
     showError();
     return;
   }
-  startReminder(minutes);
+  sendReminderAction({ action: "setAlarm", minutes });
 });
 
 presetChips.forEach((chip) => {
@@ -261,24 +230,20 @@ presetChips.forEach((chip) => {
 });
 
 clearBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "clearAlarm" });
-  showIdleUI();
-  inputEl.value = "";
-  setBtn.disabled = true;
+  sendReminderAction({ action: "clearAlarm" });
   hideError();
-  clearChipSelection();
 });
 
 ackBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "acknowledgeReminder" });
+  sendReminderAction({ action: "acknowledgeReminder" });
 });
 
 reopenBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "reopenAlert" });
+  sendReminderAction({ action: "reopenAlert" });
 });
 
 snoozeBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "snoozeReminder" });
+  sendReminderAction({ action: "snoozeReminder" });
 });
 
 languageSelect.addEventListener("change", async () => {
@@ -288,7 +253,7 @@ languageSelect.addEventListener("change", async () => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes.intervalMinutes || changes.alertPending) {
+  if (changes.intervalMinutes || changes.alertPending || changes.dueAt) {
     syncUIFromStorage();
   }
 });
@@ -298,5 +263,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   applyI18n();
   populateLanguageSelect();
   refreshDynamicText();
-  syncUIFromStorage();
+  selectChip(30);
+  inputEl.value = "30";
+  setBtn.disabled = false;
+  await syncUIFromStorage();
 })();

@@ -3,25 +3,6 @@ const playBtn = document.getElementById("playSound");
 const dismissBtn = document.getElementById("dismiss");
 const snoozeBtn = document.getElementById("snooze");
 
-function closeAlertWindow() {
-  const fallback = () => window.close();
-  if (typeof chrome !== "undefined" && chrome.windows?.getCurrent) {
-    chrome.windows.getCurrent((win) => {
-      if (win?.id && chrome.windows.remove) {
-        // The background may already be closing this window; ignore that error.
-        chrome.windows.remove(win.id, () => {
-          void chrome.runtime.lastError;
-          fallback();
-        });
-      } else {
-        fallback();
-      }
-    });
-  } else {
-    fallback();
-  }
-}
-
 function tryPlay() {
   sound.play().catch(() => {
     playBtn.classList.remove("hidden");
@@ -29,18 +10,15 @@ function tryPlay() {
 }
 
 playBtn.addEventListener("click", () => {
-  sound.play().catch(() => {});
-  playBtn.classList.add("hidden");
+  sound.play().then(() => playBtn.classList.add("hidden")).catch(() => playBtn.focus());
 });
 
 dismissBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "acknowledgeReminder" });
-  closeAlertWindow();
+  sendReminderAction({ action: "acknowledgeReminder" });
 });
 
 snoozeBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "snoozeReminder" });
-  closeAlertWindow();
+  sendReminderAction({ action: "snoozeReminder" });
 });
 
 (async () => {

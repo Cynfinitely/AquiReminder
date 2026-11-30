@@ -3,20 +3,21 @@
   "extDescription": {
     "message": "Stay hydrated with regular water reminders"
   },
-  "howOften": { "message": "How often should we remind you?" },
-  "custom": { "message": "Custom" },
+  "actionError": { "message": "Couldn’t update your reminder. Please try again." },
+  "howOften": { "message": "Water reminders" },
+  "custom": { "message": "Custom interval" },
   "minutesPlaceholder": { "message": "Minutes" },
   "startReminders": { "message": "Start reminders" },
   "nextReminderIn": { "message": "Next reminder in" },
   "stopReminders": { "message": "Stop reminders" },
   "repeatsEvery": {
-    "message": "Repeats every $1 minutes",
+    "message": "Every $1 min",
     "placeholders": {
       "1": { "content": "$1", "example": "30" }
     }
   },
   "validationError": {
-    "message": "Enter a number between $1 and $2",
+    "message": "Use a whole number from $1 to $2.",
     "placeholders": {
       "1": { "content": "$1", "example": "1" },
       "2": { "content": "$2", "example": "480" }

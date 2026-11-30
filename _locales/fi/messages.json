@@ -3,20 +3,21 @@
   "extDescription": {
     "message": "Pysy nesteytyneellä säännöllisten vesimuistutusten avulla"
   },
-  "howOften": { "message": "Kuinka usein haluat muistutuksen?" },
-  "custom": { "message": "Mukautettu" },
+  "actionError": { "message": "Muistutusta ei voitu päivittää. Yritä uudelleen." },
+  "howOften": { "message": "Juomamuistutukset" },
+  "custom": { "message": "Oma muistutusväli" },
   "minutesPlaceholder": { "message": "Minuutit" },
   "startReminders": { "message": "Aloita muistutukset" },
   "nextReminderIn": { "message": "Seuraavaan muistutukseen" },
   "stopReminders": { "message": "Lopeta muistutukset" },
   "repeatsEvery": {
-    "message": "Toistuu $1 minuutin välein",
+    "message": "$1 min välein",
     "placeholders": {
       "1": { "content": "$1", "example": "30" }
     }
   },
   "validationError": {
-    "message": "Anna luku välillä $1–$2",
+    "message": "Anna kokonaisluku väliltä $1–$2.",
     "placeholders": {
       "1": { "content": "$1", "example": "1" },
       "2": { "content": "$2", "example": "480" }

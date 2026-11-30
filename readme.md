@@ -21,4 +21,6 @@ The extension has no build step. `package.json` only holds dev tooling (git hook
 - `npm run check:locales` — validates `manifest.json` and that every locale has the same keys as `en`.
 - Agent and contributor rules: [`AGENTS.md`](AGENTS.md).
 
-Store zip: include only the extension files (`manifest.json`, `*.html`, `*.js` at the root, `styles.css`, `alert.mp3`, `drop.png`, `_locales/`).
+Chrome 116 or later is required. [Privacy policy](PRIVACY.md).
+
+Store zip: include only the extension files (`manifest.json`, `*.html`, `*.js` at the root, `styles.css`, `alert.mp3`, `drop.png`, `icons/`, `_locales/`).

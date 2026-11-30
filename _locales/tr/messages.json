@@ -3,20 +3,21 @@
   "extDescription": {
     "message": "Düzenli su hatırlatıcılarıyla hidrasyonunuzu koruyun"
   },
-  "howOften": { "message": "Size ne sıklıkla hatırlatmalıyız?" },
-  "custom": { "message": "Özel" },
+  "actionError": { "message": "Hatırlatıcı güncellenemedi. Tekrar deneyin." },
+  "howOften": { "message": "Su hatırlatıcıları" },
+  "custom": { "message": "Özel aralık" },
   "minutesPlaceholder": { "message": "Dakika" },
   "startReminders": { "message": "Hatırlatıcıları başlat" },
   "nextReminderIn": { "message": "Sonraki hatırlatmaya" },
   "stopReminders": { "message": "Hatırlatıcıları durdur" },
   "repeatsEvery": {
-    "message": "Her $1 dakikada bir tekrarlanır",
+    "message": "$1 dakikada bir",
     "placeholders": {
       "1": { "content": "$1", "example": "30" }
     }
   },
   "validationError": {
-    "message": "$1 ve $2 arasında bir sayı girin",
+    "message": "$1 ile $2 arasında bir tam sayı girin.",
     "placeholders": {
       "1": { "content": "$1", "example": "1" },
       "2": { "content": "$2", "example": "480" }

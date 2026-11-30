@@ -3,20 +3,21 @@
   "extDescription": {
     "message": "Bleib hydriert mit regelmäßigen Wasser-Erinnerungen"
   },
-  "howOften": { "message": "Wie oft sollen wir dich erinnern?" },
-  "custom": { "message": "Benutzerdefiniert" },
+  "actionError": { "message": "Die Erinnerung konnte nicht aktualisiert werden. Versuche es erneut." },
+  "howOften": { "message": "Trinkerinnerungen" },
+  "custom": { "message": "Eigenes Intervall" },
   "minutesPlaceholder": { "message": "Minuten" },
   "startReminders": { "message": "Erinnerungen starten" },
   "nextReminderIn": { "message": "Nächste Erinnerung in" },
   "stopReminders": { "message": "Erinnerungen stoppen" },
   "repeatsEvery": {
-    "message": "Wiederholt sich alle $1 Minuten",
+    "message": "Alle $1 Min.",
     "placeholders": {
       "1": { "content": "$1", "example": "30" }
     }
   },
   "validationError": {
-    "message": "Gib eine Zahl zwischen $1 und $2 ein",
+    "message": "Gib eine ganze Zahl von $1 bis $2 ein.",
     "placeholders": {
       "1": { "content": "$1", "example": "1" },
       "2": { "content": "$2", "example": "480" }
