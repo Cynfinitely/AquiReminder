@@ -1,183 +1,107 @@
 importScripts("constants.js");
 
-const ALERT_WIDTH = 360;
-const ALERT_HEIGHT = 400;
-const BADGE_COLOR = "#0277bd";
-
-function scheduleNextAlarm(minutes) {
-  chrome.alarms.clear(ALARM_ID, () => {
-    chrome.alarms.create(ALARM_ID, { delayInMinutes: minutes });
-  });
+async function setBadge(due) {
+  if (due) await chrome.action.setBadgeBackgroundColor({ color: "#075e79" });
+  await chrome.action.setBadgeText({ text: due ? "!" : "" });
 }
 
-function setDueBadge(isDue) {
-  chrome.action.setBadgeText({ text: isDue ? "!" : "" });
-  if (isDue) {
-    chrome.action.setBadgeBackgroundColor({ color: BADGE_COLOR });
+async function alertWindow() {
+  const contexts = await chrome.runtime.getContexts({
+    documentUrls: [chrome.runtime.getURL("alert.html")],
+  });
+  for (const context of contexts) {
+    const win = await chrome.windows.get(context.windowId).catch(() => null);
+    if (win?.type === "popup") return win;
   }
 }
 
-function openAlertWindow() {
-  chrome.windows.create(
-    {
-      width: ALERT_WIDTH,
-      height: ALERT_HEIGHT,
-      type: "popup",
-      url: "alert.html",
-      focused: true,
-    },
-    (win) => {
-      if (win?.id) {
-        chrome.storage.local.set({ alertWindowId: win.id });
-      }
-    }
-  );
-}
-
-function closeAlertWindow(callback) {
-  chrome.storage.local.get(["alertWindowId"], (result) => {
-    const id = result.alertWindowId;
-    const finish = () => {
-      chrome.storage.local.remove("alertWindowId", () => {
-        if (callback) callback();
-      });
-    };
-
-    if (typeof id !== "number") {
-      finish();
-      return;
-    }
-
-    chrome.windows.remove(id, () => {
-      void chrome.runtime.lastError;
-      finish();
+async function showAlert() {
+  const win = await alertWindow();
+  if (win) {
+    await chrome.windows.update(win.id, { focused: true });
+  } else {
+    await chrome.windows.create({
+      url: "alert.html", type: "popup", focused: true, width: 360, height: 420,
     });
-  });
+  }
 }
 
-function focusOrOpenAlert() {
-  chrome.storage.local.get(["alertWindowId"], (result) => {
-    const id = result.alertWindowId;
-    if (typeof id !== "number") {
-      openAlertWindow();
-      return;
-    }
-
-    chrome.windows.update(id, { focused: true }, () => {
-      if (chrome.runtime.lastError) {
-        openAlertWindow();
-      }
-    });
-  });
+async function closeAlert() {
+  const win = await alertWindow();
+  if (win) await chrome.windows.remove(win.id).catch(() => {});
 }
 
-function clearDueState(callback) {
-  chrome.storage.local.set({ alertPending: false }, () => {
-    setDueBadge(false);
-    if (callback) callback();
-  });
+async function schedule(intervalMinutes, delayMinutes) {
+  const dueAt = Date.now() + delayMinutes * 60000;
+  await chrome.storage.local.set({ intervalMinutes, delayMinutes, dueAt, alertPending: false });
+  await chrome.alarms.create(ALARM_ID, { when: dueAt });
+  await setBadge(false);
 }
 
-chrome.runtime.onMessage.addListener((request) => {
+async function markDue() {
+  await chrome.storage.local.set({ alertPending: true });
+  await setBadge(true);
+  await showAlert();
+}
+
+async function handleMessage(request) {
   if (request.action === "setAlarm") {
     const minutes = validateMinutes(request.minutes);
     if (minutes === null) return;
-    closeAlertWindow(() => {
-      chrome.storage.local.set(
-        {
-          intervalMinutes: minutes,
-          alertPending: false,
-        },
-        () => {
-          setDueBadge(false);
-          scheduleNextAlarm(minutes);
-        }
-      );
-    });
-  } else if (request.action === "clearAlarm") {
-    chrome.alarms.clear(ALARM_ID);
-    closeAlertWindow(() => {
-      chrome.storage.local.set(
-        {
-          intervalMinutes: null,
-          alertPending: false,
-        },
-        () => setDueBadge(false)
-      );
-    });
-  } else if (request.action === "acknowledgeReminder") {
-    chrome.storage.local.get(["intervalMinutes"], (result) => {
-      closeAlertWindow(() => {
-        clearDueState(() => {
-          const minutes = validateMinutes(result.intervalMinutes);
-          if (minutes !== null) {
-            scheduleNextAlarm(minutes);
-          }
-        });
-      });
-    });
-  } else if (request.action === "snoozeReminder") {
-    chrome.storage.local.get(["intervalMinutes"], (result) => {
-      if (validateMinutes(result.intervalMinutes) === null) return;
-      closeAlertWindow(() => {
-        clearDueState(() => {
-          scheduleNextAlarm(SNOOZE_MINUTES);
-        });
-      });
-    });
-  } else if (request.action === "reopenAlert") {
-    chrome.storage.local.get(["alertPending"], (result) => {
-      if (result.alertPending) {
-        focusOrOpenAlert();
-      }
-    });
+    await schedule(minutes, minutes);
+    await closeAlert();
+    return;
   }
+  if (request.action === "clearAlarm") {
+    await chrome.storage.local.remove(["intervalMinutes", "delayMinutes", "dueAt", "alertPending", "alertWindowId"]);
+    await chrome.alarms.clear(ALARM_ID);
+    await setBadge(false);
+    await closeAlert();
+    return;
+  }
+  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending"]);
+  const minutes = validateMinutes(state.intervalMinutes);
+  if (!state.alertPending || minutes === null) return;
+  if (request.action === "reopenAlert") {
+    await showAlert();
+  } else if (["acknowledgeReminder", "snoozeReminder"].includes(request.action)) {
+    await schedule(minutes, request.action === "snoozeReminder" ? SNOOZE_MINUTES : minutes);
+    await closeAlert();
+  }
+}
+
+// Handle toolbar and window actions in arrival order, including double clicks.
+let pending = Promise.resolve();
+function enqueue(work) {
+  const result = pending.then(work);
+  pending = result.catch(console.error);
+  return result;
+}
+chrome.runtime.onMessage.addListener((request, sender, respond) => {
+  enqueue(() => handleMessage(request)).then(() => respond(true), () => respond(false));
+  return true;
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name !== ALARM_ID) return;
-
-  chrome.storage.local.get(["alertPending", "intervalMinutes"], (result) => {
-    if (!result.intervalMinutes) return;
-    if (result.alertPending) {
-      focusOrOpenAlert();
-      return;
-    }
-    chrome.storage.local.set({ alertPending: true }, () => {
-      setDueBadge(true);
-      focusOrOpenAlert();
-    });
+  enqueue(async () => {
+    const state = await chrome.storage.local.get(["intervalMinutes", "dueAt", "alertPending"]);
+    if (!validateMinutes(state.intervalMinutes) || state.alertPending || state.dueAt > Date.now()) return;
+    await markDue();
   });
 });
 
-chrome.windows.onRemoved.addListener((windowId) => {
-  chrome.storage.local.get(["alertWindowId"], (result) => {
-    if (result.alertWindowId !== windowId) return;
-    chrome.storage.local.remove("alertWindowId");
-  });
-});
-
-function repairSchedule() {
-  chrome.storage.local.get(["intervalMinutes", "alertPending"], (result) => {
-    const intervalMinutes = validateMinutes(result.intervalMinutes);
-    const { alertPending } = result;
-    if (intervalMinutes === null) {
-      setDueBadge(false);
-      return;
-    }
-    if (alertPending) {
-      setDueBadge(true);
-      focusOrOpenAlert();
-      return;
-    }
-    setDueBadge(false);
-    chrome.alarms.get(ALARM_ID, (alarm) => {
-      if (!alarm) {
-        scheduleNextAlarm(intervalMinutes);
-      }
-    });
-  });
+async function repairSchedule() {
+  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes"]);
+  const minutes = validateMinutes(state.intervalMinutes);
+  await setBadge(Boolean(minutes && state.alertPending));
+  if (!minutes) return;
+  if (state.alertPending) return showAlert();
+  const alarm = await chrome.alarms.get(ALARM_ID);
+  const dueAt = state.dueAt || alarm?.scheduledTime || Date.now() + minutes * 60000;
+  if (dueAt <= Date.now()) return markDue();
+  await chrome.storage.local.set({ dueAt, delayMinutes: validateMinutes(state.delayMinutes) || minutes });
+  if (alarm?.scheduledTime !== dueAt) await chrome.alarms.create(ALARM_ID, { when: dueAt });
 }
-
-chrome.runtime.onStartup.addListener(repairSchedule);
-chrome.runtime.onInstalled.addListener(repairSchedule);
+chrome.runtime.onStartup.addListener(() => enqueue(repairSchedule));
+chrome.runtime.onInstalled.addListener(() => enqueue(repairSchedule));

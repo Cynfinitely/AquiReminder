@@ -104,3 +104,14 @@ function populateLanguageSelect() {
     select.appendChild(option);
   });
 }
+
+async function sendReminderAction(request) {
+  const feedback = document.getElementById("actionError");
+  feedback.textContent = "";
+  try {
+    if (await chrome.runtime.sendMessage(request)) return;
+  } catch {
+    // Chrome can disconnect an extension page during a reload.
+  }
+  feedback.textContent = t("actionError");
+}

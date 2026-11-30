@@ -3,23 +3,28 @@
   "name": "__MSG_extName__",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
-  "version": "1.6",
-  "minimum_chrome_version": "88",
+  "version": "1.7.0",
+  "minimum_chrome_version": "116",
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["alarms", "storage"],
+  "permissions": [
+    "alarms",
+    "storage"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "drop.png",
-      "48": "drop.png",
-      "128": "drop.png"
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
     }
   },
   "icons": {
-    "16": "drop.png",
-    "48": "drop.png",
-    "128": "drop.png"
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
   }
 }

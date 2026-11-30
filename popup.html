@@ -12,10 +12,10 @@
     </header>
     <main>
       <div id="setReminder">
-        <p class="section-label" data-i18n="howOften">
-          How often should we remind you?
-        </p>
-        <div class="preset-row">
+        <h2 class="section-label" id="frequency" data-i18n="howOften">
+          Water reminders
+        </h2>
+        <div class="preset-row" role="group" aria-labelledby="frequency">
           <button
             class="chip"
             type="button"
@@ -42,7 +42,7 @@
           </button>
         </div>
         <div class="input-row">
-          <label for="id_Sec" data-i18n="custom">Custom</label>
+          <label for="id_Sec" data-i18n="custom">Custom interval</label>
           <input
             type="number"
             id="id_Sec"
@@ -55,19 +55,19 @@
           />
         </div>
         <p class="range-hint" id="rangeHint"></p>
+        <p class="error" id="error" role="alert"></p>
         <button class="btn btn-primary" id="id_Set" type="button" disabled>
           <span data-i18n="startReminders">Start reminders</span>
         </button>
-        <p class="error" id="error" role="alert" aria-live="assertive"></p>
       </div>
       <div id="remainingTime" class="hidden">
         <div id="countdownSection" class="countdown-section">
-          <p class="section-label" data-i18n="nextReminderIn">
+          <h2 tabindex="-1" class="section-label" data-i18n="nextReminderIn">
             Next reminder in
-          </p>
+          </h2>
           <div class="countdown-ring">
             <div class="countdown-ring-inner">
-              <span class="countdown-time" id="time">0:00</span>
+              <span role="timer" class="countdown-time" id="time">0:00</span>
             </div>
           </div>
           <p class="interval-label" id="intervalInfo"></p>
@@ -94,6 +94,7 @@
           <span data-i18n="stopReminders">Stop reminders</span>
         </button>
       </div>
+      <p class="error" id="actionError" role="alert"></p>
     </main>
     <footer class="language-footer">
       <label for="languageSelect" data-i18n="language">Language</label>

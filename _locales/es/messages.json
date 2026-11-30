@@ -3,20 +3,21 @@
   "extDescription": {
     "message": "Mantente hidratado con recordatorios regulares de agua"
   },
-  "howOften": { "message": "¿Con qué frecuencia debemos recordarte?" },
-  "custom": { "message": "Personalizado" },
+  "actionError": { "message": "No se pudo actualizar el recordatorio. Inténtalo de nuevo." },
+  "howOften": { "message": "Recordatorios para beber agua" },
+  "custom": { "message": "Intervalo personalizado" },
   "minutesPlaceholder": { "message": "Minutos" },
   "startReminders": { "message": "Iniciar recordatorios" },
   "nextReminderIn": { "message": "Próximo recordatorio en" },
   "stopReminders": { "message": "Detener recordatorios" },
   "repeatsEvery": {
-    "message": "Se repite cada $1 minutos",
+    "message": "Cada $1 min",
     "placeholders": {
       "1": { "content": "$1", "example": "30" }
     }
   },
   "validationError": {
-    "message": "Introduce un número entre $1 y $2",
+    "message": "Introduce un número entero entre $1 y $2.",
     "placeholders": {
       "1": { "content": "$1", "example": "1" },
       "2": { "content": "$2", "example": "480" }
