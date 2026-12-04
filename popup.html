@@ -12,9 +12,12 @@
     </header>
     <main>
       <div id="setReminder">
-        <h2 class="section-label" id="frequency" data-i18n="howOften">
+        <div class="water-panel">
+          <span class="water-art" aria-hidden="true"><i class="glass"></i></span>
+          <h2 class="section-label" id="frequency" data-i18n="howOften">
           Water reminders
-        </h2>
+          </h2>
+        </div>
         <div class="preset-row" role="group" aria-labelledby="frequency">
           <button
             class="chip"
@@ -74,6 +77,7 @@
           <p class="next-at" id="nextAt"></p>
         </div>
         <div id="dueSection" class="due-section hidden">
+          <span class="water-art" aria-hidden="true"><i class="glass"></i></span>
           <p class="due-title" data-i18n="timeToHydrate">Time to hydrate!</p>
           <p class="due-hint" id="dueHint" data-i18n="dueHint">
             Your reminder is waiting

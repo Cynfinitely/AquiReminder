@@ -33,7 +33,7 @@ async function closeAlert() {
 
 async function schedule(intervalMinutes, delayMinutes) {
   const dueAt = Date.now() + delayMinutes * 60000;
-  await chrome.storage.local.set({ intervalMinutes, delayMinutes, dueAt, alertPending: false });
+  await chrome.storage.local.set({ intervalMinutes, preferredMinutes: intervalMinutes, delayMinutes, dueAt, alertPending: false });
   await chrome.alarms.create(ALARM_ID, { when: dueAt });
   await setBadge(false);
 }
@@ -53,6 +53,9 @@ async function handleMessage(request) {
     return;
   }
   if (request.action === "clearAlarm") {
+    const { intervalMinutes } = await chrome.storage.local.get("intervalMinutes");
+    const minutes = validateMinutes(intervalMinutes);
+    if (minutes) await chrome.storage.local.set({ preferredMinutes: minutes });
     await chrome.storage.local.remove(["intervalMinutes", "delayMinutes", "dueAt", "alertPending", "alertWindowId"]);
     await chrome.alarms.clear(ALARM_ID);
     await setBadge(false);
