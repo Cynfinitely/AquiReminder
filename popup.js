@@ -1,7 +1,7 @@
 let countdownInterval = null;
 let currentPeriodMinutes = null;
 let isDue = false;
-let selectedPresetMinutes = null;
+
 
 const inputEl = document.getElementById("id_Sec");
 const setBtn = document.getElementById("id_Set");
@@ -44,19 +44,10 @@ function refreshChipLabels() {
 }
 
 function selectChip(minutes) {
-  selectedPresetMinutes = minutes;
   presetChips.forEach((chip) => {
     const selected = parseInt(chip.dataset.minutes, 10) === minutes;
     chip.classList.toggle("chip--active", selected);
     chip.setAttribute("aria-pressed", selected ? "true" : "false");
-  });
-}
-
-function clearChipSelection() {
-  selectedPresetMinutes = null;
-  presetChips.forEach((chip) => {
-    chip.classList.remove("chip--active");
-    chip.setAttribute("aria-pressed", "false");
   });
 }
 
@@ -189,19 +180,7 @@ inputEl.addEventListener("input", () => {
   } else {
     hideError();
   }
-  if (minutes === selectedPresetMinutes) return;
-  if (minutes === null) {
-    clearChipSelection();
-    return;
-  }
-  const matchingChip = [...presetChips].find(
-    (chip) => parseInt(chip.dataset.minutes, 10) === minutes
-  );
-  if (matchingChip) {
-    selectChip(minutes);
-  } else {
-    clearChipSelection();
-  }
+  selectChip(minutes);
 });
 
 inputEl.addEventListener("keydown", (event) => {
@@ -263,8 +242,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
   applyI18n();
   populateLanguageSelect();
   refreshDynamicText();
-  selectChip(30);
-  inputEl.value = "30";
+  const stored = await chrome.storage.local.get(["intervalMinutes", "preferredMinutes"]);
+  const initial = validateMinutes(stored.intervalMinutes) || validateMinutes(stored.preferredMinutes) || 30;
+  selectChip(initial);
+  inputEl.value = initial;
   setBtn.disabled = false;
   await syncUIFromStorage();
 })();
