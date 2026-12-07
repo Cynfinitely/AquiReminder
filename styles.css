@@ -29,11 +29,12 @@
 }
 * { box-sizing: border-box }
 body, h1, h2, p { margin: 0 }
-body.popup-body { width: 360px; max-width: 100vw }
-.header { display: flex; align-items: center; gap: 8px; padding: 14px 20px 10px }
+/* Let Chrome measure the preferred width before it creates the toolbar viewport. */
+body.popup-body { width: 360px; max-width: 100%; --gutter: 16px }
+.header { display: flex; align-items: center; gap: 8px; padding: 14px var(--gutter) 10px }
 .header img { width: 23px; height: 23px }
 .header h1 { font-size: 15px; letter-spacing: -.03em }
-.popup-body main { padding: 0 16px 16px }
+.popup-body main { padding: 0 var(--gutter) 16px }
 .water-panel {
   background: linear-gradient(125deg, #193357, #204e8c);
   color: #fff;
@@ -42,11 +43,11 @@ body.popup-body { width: 360px; max-width: 100vw }
   min-height: 122px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   overflow: hidden;
   position: relative;
 }
-.water-panel h2 { order: -1; max-width: 62%; text-wrap: balance; overflow-wrap: anywhere }
+.water-panel h2 { order: -1; min-width: 0; flex: 1; text-wrap: balance; hyphens: auto; overflow-wrap: break-word }
 .water-art {
   position: relative;
   display: inline-grid;
@@ -79,7 +80,7 @@ body.popup-body { width: 360px; max-width: 100vw }
 button, input, select { font: inherit; color: inherit }
 button, select { cursor: pointer }
 .chip, input, select, .btn { border: 1px solid var(--line); border-radius: 12px; background: var(--surface) }
-.chip { flex: 1; min-height: 46px; font-weight: 650 }
+.chip { white-space: nowrap; flex: 1; min-height: 46px; font-weight: 650 }
 .chip:hover, .btn-secondary:hover, .btn-ghost:hover { background: var(--tint) }
 .chip--active, .chip--active:hover { background: var(--ink); border: 2px solid var(--ink); color: var(--paper) }
 .input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px }
@@ -97,12 +98,12 @@ input[aria-invalid=true] { border-color: var(--error) }
 .btn:disabled { opacity: .53; cursor: default }
 #id_Set { margin-top: 18px }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
-.language-footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px 12px; border-top: 1px solid var(--line); font-size: 13px }
+.language-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px var(--gutter) 12px; border-top: 1px solid var(--line); font-size: 13px }
 select { padding: 7px; min-width: 112px }
 .countdown-section, .due-section, .card--alert { text-align: center }
 .countdown-section, .due-section { padding: 20px 14px 16px; border-radius: 20px; background: var(--surface); box-shadow: 0 4px 18px #132c5010 }
 .card--alert .water-art, .due-section .water-art { background-color: #214778; border-radius: 22px; margin-bottom: 15px }
-.countdown-ring { width: 170px; height: 170px; border-radius: 50%; margin: 18px auto 12px; padding: 6px; background: conic-gradient(var(--accent) calc(var(--progress) * 1turn), var(--tint) 0) }
+.countdown-ring { width: min(170px, 100%); aspect-ratio: 1; border-radius: 50%; margin: 18px auto 12px; padding: 6px; background: conic-gradient(var(--accent) calc(var(--progress) * 1turn), var(--tint) 0) }
 .countdown-ring-inner { border-radius: 50%; height: 100%; display: grid; place-items: center; background: var(--surface) }
 .countdown-time { font-size: 39px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums }
 .next-at { font-size: 13px; margin-top: 2px }
@@ -115,6 +116,19 @@ select { padding: 7px; min-width: 112px }
 
 .alert-actions { display: grid; gap: 8px }
 .btn-ghost { background: transparent; border: 0; color: var(--accent) }
+@media (max-width: 319px) {
+  body.popup-body { --gutter: 12px }
+  .water-panel { padding: 16px; min-height: 84px }
+  .water-panel .water-art { display: none }
+  .water-panel h2 { font-size: 22px }
+  .preset-row { gap: 4px }
+  .chip { padding-inline: 3px }
+  .input-row, .language-footer { flex-wrap: wrap }
+  .input-row input { flex: 1 1 76px; min-width: 0 }
+  .language-footer select { min-width: 0; max-width: 100% }
+  .due-actions { flex-direction: column }
+  .countdown-time { font-size: 30px }
+}
 @media (forced-colors: active) {
   .chip--active { outline: 2px solid Highlight }
 }
