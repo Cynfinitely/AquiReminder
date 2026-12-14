@@ -13,3 +13,4 @@ node_modules/
 *.log
 Thumbs.db
 .claude/settings.local.json
+dist/

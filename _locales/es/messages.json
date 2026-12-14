@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Sonido del recordatorio"
+  },
+  "editInterval": {
+    "message": "Cambiar intervalo"
+  },
+  "editHint": {
+    "message": "Al guardar, empieza una nueva cuenta atrás."
+  },
+  "save": {
+    "message": "Guardar intervalo"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "soundError": {
+    "message": "No se pudo reproducir el sonido. Inténtalo de nuevo."
   }
 }

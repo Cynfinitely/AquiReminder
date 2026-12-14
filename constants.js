@@ -5,6 +5,7 @@ const MAX_MINUTES = 480;
 const SNOOZE_MINUTES = 5;
 
 function validateMinutes(value) {
+  if (typeof value !== "number" && typeof value !== "string") return null;
   const minutes = Number(value);
   if (
     value === "" ||

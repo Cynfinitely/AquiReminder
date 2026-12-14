@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Hatırlatma sesi"
+  },
+  "editInterval": {
+    "message": "Aralığı değiştir"
+  },
+  "editHint": {
+    "message": "Kaydettiğinizde yeni bir geri sayım başlar."
+  },
+  "save": {
+    "message": "Aralığı kaydet"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "soundError": {
+    "message": "Ses çalınamadı. Tekrar deneyin."
   }
 }

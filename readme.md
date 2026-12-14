@@ -6,7 +6,9 @@ The extension uses various Chrome APIs, including alarms for setting up reminder
 
 "AquiReminder" is a simple yet effective tool for promoting regular water intake, contributing to better health and well-being for its users.
 
-## Install (unpacked)
+[Install AquiReminder from the Chrome Web Store](https://chromewebstore.google.com/detail/aquireminder/hldalhacphicadobkjkjlnaojdeipmbe).
+
+## Development installation (unpacked)
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select this folder.
@@ -23,4 +25,4 @@ The extension has no build step. `package.json` only holds dev tooling (git hook
 
 Chrome 116 or later is required. [Privacy policy](PRIVACY.md).
 
-Store zip: include only the extension files (`manifest.json`, `*.html`, `*.js` at the root, `styles.css`, `alert.mp3`, `drop.png`, `icons/`, `_locales/`).
+Run `npm run package:store` to build the versioned Web Store ZIP in `dist/`. Install the test browser with `npx playwright install chromium`, then run `npm run test:extension` to test the extracted ZIP in Chrome for Testing. On headless Linux use `xvfb-run -a npm run test:extension`.

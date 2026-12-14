@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Son du rappel"
+  },
+  "editInterval": {
+    "message": "Modifier l’intervalle"
+  },
+  "editHint": {
+    "message": "Enregistrer lance un nouveau compte à rebours."
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "soundError": {
+    "message": "Impossible de lire le son. Réessayez."
   }
 }

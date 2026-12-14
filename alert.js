@@ -9,8 +9,16 @@ function tryPlay() {
   });
 }
 
-playBtn.addEventListener("click", () => {
-  sound.play().then(() => playBtn.classList.add("hidden")).catch(() => playBtn.focus());
+playBtn.addEventListener("click", async () => {
+  const error = document.getElementById("soundError");
+  try {
+    await sound.play();
+    error.classList.add("hidden");
+    playBtn.classList.add("hidden");
+    dismissBtn.focus();
+  } catch {
+    error.classList.remove("hidden");
+  }
 });
 
 dismissBtn.addEventListener("click", () => {
@@ -24,6 +32,7 @@ snoozeBtn.addEventListener("click", () => {
 (async () => {
   await initI18n();
   applyI18n();
-  dismissBtn.focus();
-  tryPlay();
+  document.querySelector("h1").focus();
+  const { soundEnabled } = await chrome.storage.local.get("soundEnabled");
+  if (soundEnabled !== false) tryPlay();
 })();
