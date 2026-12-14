@@ -14,7 +14,7 @@ let currentLang = DEFAULT_LANG;
 let messages = {};
 
 function normalizeLangCode(code) {
-  if (!code) return DEFAULT_LANG;
+  if (typeof code !== "string" || !code) return DEFAULT_LANG;
   const base = code.split("-")[0].toLowerCase();
   return SUPPORTED_LANGS.some((l) => l.code === base) ? base : DEFAULT_LANG;
 }
@@ -26,17 +26,20 @@ function detectBrowserLang() {
   return normalizeLangCode(navigator.language);
 }
 
-async function loadMessages(lang) {
+let languageRevision = 0;
+async function loadMessages(lang, revision = ++languageRevision) {
   const normalized = normalizeLangCode(lang);
   const url = chrome.runtime.getURL(`_locales/${normalized}/messages.json`);
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error("locale not found");
-    messages = await response.json();
+    const dictionary = await response.json();
+    if (revision !== languageRevision) return;
+    messages = dictionary;
     currentLang = normalized;
   } catch {
     if (normalized !== DEFAULT_LANG) {
-      await loadMessages(DEFAULT_LANG);
+      await loadMessages(DEFAULT_LANG, revision);
     }
   }
 }
@@ -72,10 +75,15 @@ async function initI18n() {
 async function setLanguage(lang) {
   const normalized = normalizeLangCode(lang);
   await chrome.storage.local.set({ [STORAGE_KEY]: normalized });
-  await loadMessages(normalized);
+}
+
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== "local" || !changes.language) return;
+  await loadMessages(changes.language.newValue || detectBrowserLang());
   applyI18n();
   populateLanguageSelect();
-}
+  document.dispatchEvent(new Event("languagechange"));
+});
 
 function applyI18n() {
   document.documentElement.lang = currentLang;
@@ -109,7 +117,7 @@ async function sendReminderAction(request) {
   const feedback = document.getElementById("actionError");
   feedback.textContent = "";
   try {
-    if (await chrome.runtime.sendMessage(request)) return;
+    if (await chrome.runtime.sendMessage(request)) return true;
   } catch {
     // Chrome can disconnect an extension page during a reload.
   }

@@ -8,11 +8,15 @@
     "check:ai-attribution": "node scripts/check-ai-attribution.mjs",
     "test:ai-attribution": "node --test scripts/check-ai-attribution.test.mjs",
     "test:commitlint": "node --test scripts/commitlint-config.test.mjs",
-    "check:locales": "node scripts/check-locales.mjs"
+    "check:locales": "node scripts/check-locales.mjs",
+    "package:store": "npm run check:locales && python3 scripts/package-store.py",
+    "test:extension": "npm run package:store && node --test scripts/extension.test.mjs",
+    "test:locales": "node --test scripts/check-locales.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "playwright": "^1.66.0"
   }
 }

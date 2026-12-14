@@ -33,8 +33,15 @@ async function closeAlert() {
 
 async function schedule(intervalMinutes, delayMinutes) {
   const dueAt = Date.now() + delayMinutes * 60000;
-  await chrome.storage.local.set({ intervalMinutes, preferredMinutes: intervalMinutes, delayMinutes, dueAt, alertPending: false });
+  const previous = await chrome.alarms.get(ALARM_ID);
   await chrome.alarms.create(ALARM_ID, { when: dueAt });
+  try {
+    await chrome.storage.local.set({ intervalMinutes, preferredMinutes: intervalMinutes, delayMinutes, dueAt, alertPending: false });
+  } catch (error) {
+    if (previous) await chrome.alarms.create(ALARM_ID, { when: previous.scheduledTime });
+    else await chrome.alarms.clear(ALARM_ID);
+    throw error;
+  }
   await setBadge(false);
 }
 
@@ -101,7 +108,7 @@ async function repairSchedule() {
   if (!minutes) return;
   if (state.alertPending) return showAlert();
   const alarm = await chrome.alarms.get(ALARM_ID);
-  const dueAt = state.dueAt || alarm?.scheduledTime || Date.now() + minutes * 60000;
+  const dueAt = Number.isFinite(state.dueAt) && state.dueAt > 0 ? state.dueAt : (alarm?.scheduledTime || Date.now() + minutes * 60000);
   if (dueAt <= Date.now()) return markDue();
   await chrome.storage.local.set({ dueAt, delayMinutes: validateMinutes(state.delayMinutes) || minutes });
   if (alarm?.scheduledTime !== dueAt) await chrome.alarms.create(ALARM_ID, { when: dueAt });

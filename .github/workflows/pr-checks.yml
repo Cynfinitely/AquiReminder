@@ -54,7 +54,9 @@ jobs:
           node-version-file: '.nvmrc'
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
-      - run: npm run check:locales
+      - run: npm run test:locales
+      - run: npx playwright install --with-deps chromium
+      - run: xvfb-run -a npm run test:extension
       - run: npm run test:ai-attribution
       - run: npm run test:commitlint
 

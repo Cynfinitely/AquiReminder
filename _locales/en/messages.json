@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Reminder sound"
+  },
+  "editInterval": {
+    "message": "Change interval"
+  },
+  "editHint": {
+    "message": "Saving starts a new countdown now."
+  },
+  "save": {
+    "message": "Save interval"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "soundError": {
+    "message": "Sound could not play. Try again."
   }
 }

@@ -1,6 +1,19 @@
 let countdownInterval = null;
 let currentPeriodMinutes = null;
 let isDue = false;
+let editing = false;
+const soundToggle = document.getElementById("soundEnabled");
+const cancelEdit = document.getElementById("cancelEdit");
+const editHint = document.getElementById("editHint");
+
+function setEditing(value) {
+  editing = value;
+  cancelEdit.classList.toggle("hidden", !value);
+  editHint.classList.toggle("hidden", !value);
+  const label = setBtn.querySelector("span");
+  label.dataset.i18n = value ? "save" : "startReminders";
+  label.textContent = t(label.dataset.i18n);
+}
 
 
 const inputEl = document.getElementById("id_Sec");
@@ -132,14 +145,19 @@ async function syncUIFromStorage() {
   const version = ++renderVersion;
   const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes"]);
   const minutes = validateMinutes(state.intervalMinutes);
-  if (minutes && !state.alertPending && !state.dueAt) {
+  if (minutes && !state.alertPending && !Number.isFinite(state.dueAt)) {
     state.dueAt = (await chrome.alarms.get(ALARM_ID))?.scheduledTime;
   }
   if (version !== renderVersion) return;
   const previousFocus = document.activeElement;
   latestState = state;
   stopCountdown();
-  if (!minutes) {
+  if (!minutes && currentPeriodMinutes) {
+    inputEl.value = currentPeriodMinutes;
+    inputEl.dispatchEvent(new Event("input"));
+  }
+  if (editing && (!minutes || state.alertPending)) setEditing(false);
+  if (!minutes || editing) {
     showIdleUI();
   } else {
     showActiveShell(minutes);
@@ -189,13 +207,16 @@ inputEl.addEventListener("keydown", (event) => {
   }
 });
 
-setBtn.addEventListener("click", () => {
+setBtn.addEventListener("click", async () => {
   const minutes = validateMinutes(inputEl.value);
   if (minutes === null) {
     showError();
     return;
   }
-  sendReminderAction({ action: "setAlarm", minutes });
+  if (await sendReminderAction({ action: "setAlarm", minutes }) && editing) {
+    setEditing(false);
+    await syncUIFromStorage();
+  }
 });
 
 presetChips.forEach((chip) => {
@@ -225,13 +246,28 @@ snoozeBtn.addEventListener("click", () => {
   sendReminderAction({ action: "snoozeReminder" });
 });
 
-languageSelect.addEventListener("change", async () => {
-  await setLanguage(languageSelect.value);
-  refreshDynamicText();
+document.getElementById("editInterval").addEventListener("click", async () => {
+  setEditing(true);
+  inputEl.value = currentPeriodMinutes;
+  inputEl.dispatchEvent(new Event("input"));
+  await syncUIFromStorage();
+  if (editing) inputEl.focus();
+});
+cancelEdit.addEventListener("click", async () => {
+  setEditing(false);
+  hideError();
+  await syncUIFromStorage();
+  document.getElementById("editInterval").focus();
+});
+soundToggle.addEventListener("change", () => chrome.storage.local.set({ soundEnabled: soundToggle.checked }));
+document.addEventListener("languagechange", refreshDynamicText);
+languageSelect.addEventListener("change", () => {
+  setLanguage(languageSelect.value);
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
+  if (changes.soundEnabled) soundToggle.checked = changes.soundEnabled.newValue !== false;
   if (changes.intervalMinutes || changes.alertPending || changes.dueAt) {
     syncUIFromStorage();
   }
@@ -242,7 +278,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   applyI18n();
   populateLanguageSelect();
   refreshDynamicText();
-  const stored = await chrome.storage.local.get(["intervalMinutes", "preferredMinutes"]);
+  const stored = await chrome.storage.local.get(["intervalMinutes", "preferredMinutes", "soundEnabled"]);
+  soundToggle.checked = stored.soundEnabled !== false;
   const initial = validateMinutes(stored.intervalMinutes) || validateMinutes(stored.preferredMinutes) || 30;
   selectChip(initial);
   inputEl.value = initial;

@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Erinnerungston"
+  },
+  "editInterval": {
+    "message": "Intervall ändern"
+  },
+  "editHint": {
+    "message": "Beim Speichern beginnt ein neuer Countdown."
+  },
+  "save": {
+    "message": "Intervall speichern"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "soundError": {
+    "message": "Der Ton konnte nicht abgespielt werden. Versuche es erneut."
   }
 }

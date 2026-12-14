@@ -49,5 +49,23 @@
     "placeholders": {
       "1": { "content": "$1", "example": "15" }
     }
+  },
+  "soundEnabled": {
+    "message": "Muistutusääni"
+  },
+  "editInterval": {
+    "message": "Muuta aikaväliä"
+  },
+  "editHint": {
+    "message": "Tallennus käynnistää uuden ajastimen."
+  },
+  "save": {
+    "message": "Tallenna aikaväli"
+  },
+  "cancel": {
+    "message": "Peruuta"
+  },
+  "soundError": {
+    "message": "Ääntä ei voitu toistaa. Yritä uudelleen."
   }
 }
