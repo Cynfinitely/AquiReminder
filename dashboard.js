@@ -111,7 +111,16 @@ byId("weekBtn").onclick = () => display("week");
 byId("back").onclick = () => display("home");
 byId("preview").onclick = () => chrome.windows.create({ type: "popup", url: "alert.html?preview", width: 360, height: 440 });
 for (const action of ["log", "undo"]) byId(action).onclick = () => sendReminderAction({ action });
-byId("pause").onclick = () => sendReminderAction({ action: latestState.pausedMs ? "resume" : "pause" });
+byId("pause").onclick = async () => {
+  const button = byId("pause");
+  button.disabled = true;
+  try {
+    await sendReminderAction({ action: latestState.pausedMs ? "resume" : "pause" });
+    await syncUIFromStorage();
+  } finally {
+    button.disabled = false;
+  }
+};
 document.addEventListener("languagechange", draw);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;

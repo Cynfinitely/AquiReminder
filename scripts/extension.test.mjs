@@ -99,6 +99,7 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
   await page.waitForFunction(async () => !(await chrome.alarms.get('alarm_001')));
   await page.click('#pause');
   await page.waitForFunction(async () => !!(await chrome.alarms.get('alarm_001')));
+  await page.waitForFunction(async () => !(await chrome.storage.local.get('pausedMs')).pausedMs);
   const initial = await storage();
   await page.click('#editInterval');
   await page.fill('#id_Sec', '8');
