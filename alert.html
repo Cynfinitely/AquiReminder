@@ -7,7 +7,7 @@
   </head>
   <body class="alert-body">
     <main class="card card--alert">
-      <span class="water-art" aria-hidden="true"><i class="glass"></i></span>
+      <span class="glass" aria-hidden="true"><i></i></span>
       <h1 tabindex="-1" class="alert-title" data-i18n="timeToHydrate">Time to hydrate!</h1>
       <p class="alert-subtitle" data-i18n="didYouDrink">
         Did you drink your water?
@@ -17,7 +17,7 @@
           <span data-i18n="drankWater">I drank water!</span>
         </button>
         <button class="btn btn-secondary" id="snooze" type="button">
-          <span data-i18n="snooze5">Snooze 5 min</span>
+          <span>Snooze 5 min</span>
         </button>
         <button class="btn btn-ghost hidden" id="playSound" type="button">
           <span data-i18n="playSound">Play reminder sound</span>
@@ -27,6 +27,7 @@
       <p class="error hidden" id="soundError" role="alert" data-i18n="soundError"></p>
       <audio id="alertSound" src="alert.mp3" preload="auto"></audio>
     </main>
+    <script src="constants.js"></script>
     <script src="i18n.js"></script>
     <script src="alert.js"></script>
   </body>

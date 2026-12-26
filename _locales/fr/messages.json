@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Restez hydraté avec des rappels d'eau réguliers"
   },
-  "actionError": { "message": "Impossible de modifier le rappel. Réessayez." },
-  "howOften": { "message": "Rappels pour boire" },
-  "custom": { "message": "Intervalle personnalisé" },
-  "minutesPlaceholder": { "message": "Minutes" },
-  "startReminders": { "message": "Démarrer les rappels" },
-  "nextReminderIn": { "message": "Prochain rappel dans" },
-  "stopReminders": { "message": "Arrêter les rappels" },
+  "actionError": {
+    "message": "Impossible de modifier le rappel. Réessayez."
+  },
+  "howOften": {
+    "message": "Rappels pour boire"
+  },
+  "custom": {
+    "message": "Intervalle personnalisé"
+  },
+  "minutesPlaceholder": {
+    "message": "Minutes"
+  },
+  "startReminders": {
+    "message": "Démarrer les rappels"
+  },
+  "nextReminderIn": {
+    "message": "Prochain rappel dans"
+  },
+  "stopReminders": {
+    "message": "Arrêter les rappels"
+  },
   "repeatsEvery": {
     "message": "Intervalle de $1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "Saisissez un nombre entier entre $1 et $2.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "C'est l'heure de s'hydrater !" },
-  "didYouDrink": { "message": "Avez-vous bu de l'eau ?" },
-  "drankWater": { "message": "J'ai bu de l'eau !" },
-  "playSound": { "message": "Jouer le son de rappel" },
-  "language": { "message": "Langue" },
-  "dueHint": { "message": "Votre rappel est en attente" },
-  "showReminder": { "message": "Afficher le rappel" },
-  "snooze5": { "message": "Reporter de 5 min" },
+  "timeToHydrate": {
+    "message": "C'est l'heure de s'hydrater !"
+  },
+  "didYouDrink": {
+    "message": "Avez-vous bu de l'eau ?"
+  },
+  "drankWater": {
+    "message": "J'ai bu de l'eau !"
+  },
+  "playSound": {
+    "message": "Jouer le son de rappel"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "dueHint": {
+    "message": "Votre rappel est en attente"
+  },
+  "showReminder": {
+    "message": "Afficher le rappel"
+  },
   "nextAt": {
     "message": "Prochain à $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "15:45" }
+      "1": {
+        "content": "$1",
+        "example": "15:45"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 minutes",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "Impossible de lire le son. Réessayez."
+  },
+  "week": {
+    "message": "Semaine"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "today": {
+    "message": "Eau aujourd’hui"
+  },
+  "goal": {
+    "message": "Objectif quotidien"
+  },
+  "serving": {
+    "message": "Taille du verre"
+  },
+  "log": {
+    "message": "Ajouter"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "welcome": {
+    "message": "Ajoutez chaque verre ici. Réglez votre objectif et lancez les rappels ci-dessous."
+  },
+  "gotIt": {
+    "message": "Compris"
+  },
+  "streak": {
+    "message": "Objectif atteint (jours de suite)"
+  },
+  "local": {
+    "message": "Enregistré sur cet appareil uniquement."
+  },
+  "unit": {
+    "message": "Unité de volume"
+  },
+  "hours": {
+    "message": "Limiter les horaires"
+  },
+  "from": {
+    "message": "De"
+  },
+  "until": {
+    "message": "À"
+  },
+  "snooze": {
+    "message": "Reporter"
+  },
+  "native": {
+    "message": "Notifications Chrome"
+  },
+  "systemHint": {
+    "message": "Cliquez pour ouvrir le rappel. Le son dépend du système."
+  },
+  "tone": {
+    "message": "Son"
+  },
+  "classic": {
+    "message": "Classique"
+  },
+  "drop": {
+    "message": "Goutte"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "note": {
+    "message": "Message personnalisé"
+  },
+  "preview": {
+    "message": "Aperçu du rappel"
+  },
+  "theme": {
+    "message": "Apparence"
+  },
+  "auto": {
+    "message": "Système"
+  },
+  "dark": {
+    "message": "Sombre"
+  },
+  "light": {
+    "message": "Clair"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Reprendre"
+  },
+  "paused": {
+    "message": "En pause"
+  },
+  "outside": {
+    "message": "Reprise dans"
+  },
+  "snoozed": {
+    "message": "Reporté · rappel dans"
+  },
+  "invalidHours": {
+    "message": "Choisissez deux heures différentes."
+  },
+  "denied": {
+    "message": "Notifications indisponibles. Fenêtres activées."
   }
 }

@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Pysy nesteytyneellä säännöllisten vesimuistutusten avulla"
   },
-  "actionError": { "message": "Muistutusta ei voitu päivittää. Yritä uudelleen." },
-  "howOften": { "message": "Juomamuistutukset" },
-  "custom": { "message": "Oma muistutusväli" },
-  "minutesPlaceholder": { "message": "Minuutit" },
-  "startReminders": { "message": "Aloita muistutukset" },
-  "nextReminderIn": { "message": "Seuraavaan muistutukseen" },
-  "stopReminders": { "message": "Lopeta muistutukset" },
+  "actionError": {
+    "message": "Muistutusta ei voitu päivittää. Yritä uudelleen."
+  },
+  "howOften": {
+    "message": "Juomamuistutukset"
+  },
+  "custom": {
+    "message": "Oma muistutusväli"
+  },
+  "minutesPlaceholder": {
+    "message": "Minuutit"
+  },
+  "startReminders": {
+    "message": "Aloita muistutukset"
+  },
+  "nextReminderIn": {
+    "message": "Seuraavaan muistutukseen"
+  },
+  "stopReminders": {
+    "message": "Lopeta muistutukset"
+  },
   "repeatsEvery": {
     "message": "$1 min välein",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "Anna kokonaisluku väliltä $1–$2.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "Aika juoda vettä!" },
-  "didYouDrink": { "message": "Joitko vettä?" },
-  "drankWater": { "message": "Join vettä!" },
-  "playSound": { "message": "Soita muistutusääni" },
-  "language": { "message": "Kieli" },
-  "dueHint": { "message": "Muistutus odottaa" },
-  "showReminder": { "message": "Näytä muistutus" },
-  "snooze5": { "message": "Lykkää 5 min" },
+  "timeToHydrate": {
+    "message": "Aika juoda vettä!"
+  },
+  "didYouDrink": {
+    "message": "Joitko vettä?"
+  },
+  "drankWater": {
+    "message": "Join vettä!"
+  },
+  "playSound": {
+    "message": "Soita muistutusääni"
+  },
+  "language": {
+    "message": "Kieli"
+  },
+  "dueHint": {
+    "message": "Muistutus odottaa"
+  },
+  "showReminder": {
+    "message": "Näytä muistutus"
+  },
   "nextAt": {
     "message": "Seuraava klo $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "15.45" }
+      "1": {
+        "content": "$1",
+        "example": "15.45"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 minuuttia",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "Ääntä ei voitu toistaa. Yritä uudelleen."
+  },
+  "week": {
+    "message": "Viikko"
+  },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "back": {
+    "message": "Takaisin"
+  },
+  "today": {
+    "message": "Vettä tänään"
+  },
+  "goal": {
+    "message": "Päivätavoite"
+  },
+  "serving": {
+    "message": "Lasin koko"
+  },
+  "log": {
+    "message": "Kirjaa"
+  },
+  "undo": {
+    "message": "Kumoa"
+  },
+  "welcome": {
+    "message": "Kirjaa lasilliset tähän. Aseta tavoite asetuksissa ja aloita muistutukset alta."
+  },
+  "gotIt": {
+    "message": "Selvä"
+  },
+  "streak": {
+    "message": "Tavoiteputki (päivää)"
+  },
+  "local": {
+    "message": "Tallennetaan vain tälle laitteelle."
+  },
+  "unit": {
+    "message": "Tilavuusyksikkö"
+  },
+  "hours": {
+    "message": "Rajaa kellonajat"
+  },
+  "from": {
+    "message": "Alkaa"
+  },
+  "until": {
+    "message": "Päättyy"
+  },
+  "snooze": {
+    "message": "Siirrä"
+  },
+  "native": {
+    "message": "Chromen ilmoitukset"
+  },
+  "systemHint": {
+    "message": "Avaa muistutus napsauttamalla ilmoitusta. Järjestelmä säätää äänen."
+  },
+  "tone": {
+    "message": "Ääni"
+  },
+  "classic": {
+    "message": "Perinteinen"
+  },
+  "drop": {
+    "message": "Pisara"
+  },
+  "volume": {
+    "message": "Äänenvoimakkuus"
+  },
+  "note": {
+    "message": "Oma viesti"
+  },
+  "preview": {
+    "message": "Esikatsele muistutusta"
+  },
+  "theme": {
+    "message": "Ulkoasu"
+  },
+  "auto": {
+    "message": "Järjestelmä"
+  },
+  "dark": {
+    "message": "Tumma"
+  },
+  "light": {
+    "message": "Vaalea"
+  },
+  "pause": {
+    "message": "Tauko"
+  },
+  "resume": {
+    "message": "Jatka"
+  },
+  "paused": {
+    "message": "Tauolla"
+  },
+  "outside": {
+    "message": "Jatkuu kuluttua"
+  },
+  "snoozed": {
+    "message": "Siirretty · seuraava muistutus"
+  },
+  "invalidHours": {
+    "message": "Valitse eri kellonajat."
+  },
+  "denied": {
+    "message": "Ilmoitukset eivät ole käytössä. Muistutusikkunat ovat käytössä."
   }
 }

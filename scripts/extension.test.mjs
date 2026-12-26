@@ -30,8 +30,13 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
     return { worker, page };
   }
   let { worker, page } = await launch();
+  assert.deepEqual(await page.evaluate(() => {
+    const hours = { hours: true, start: '22:00', end: '06:00' };
+    return [1, 6, 12, 22].map(hour => new Date(nextAllowed(new Date(2026, 0, 1, hour).getTime(), hours)).getHours());
+  }), [1, 22, 22, 22]);
   const storage = () => page.evaluate(() => chrome.storage.local.get(null));
   const alarm = () => page.evaluate(() => chrome.alarms.get('alarm_001'));
+  await page.click('#settingsBtn');
   await page.selectOption('#languageSelect', 'de');
   await page.waitForFunction(() => document.documentElement.lang === 'de');
   await worker.evaluate(() => chrome.action.openPopup());
@@ -56,7 +61,28 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
   await page.selectOption('#languageSelect', 'fi');
   await page.waitForFunction(() => document.documentElement.lang === 'fi');
   await page.evaluate(() => window.releaseFrench());
+  await page.selectOption('#theme', 'dark');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  await page.selectOption('#unit', 'fl oz');
+  await page.waitForFunction(() => document.querySelector('#serving').value === '8.45');
+  await page.selectOption('#unit', 'ml');
+  await page.selectOption('#tone', 'drop');
+  await page.fill('#note', 'Keep going!');
+  const example = browser.waitForEvent('page');
+  await page.click('#preview');
+  const preview = await example;
+  await preview.waitForFunction(() => document.querySelector('.alert-subtitle').textContent === 'Keep going!');
+  await preview.click('#dismiss');
+  assert.equal((await storage()).intervalMinutes, undefined);
+  assert.equal((await storage()).days, undefined);
   await page.locator('#soundEnabled').uncheck();
+  await page.click('#back');
+  await page.click('#log');
+  await page.waitForFunction(() => document.querySelector('#total').textContent.includes('250'));
+  await page.click('#undo');
+  await page.click('#weekBtn');
+  assert.equal(await page.locator('.day').count(), 7);
+  await page.click('#back');
   await worker.evaluate(() => {
     globalThis.originalCreate = chrome.alarms.create;
     chrome.alarms.create = async () => { throw Error('Simulated rejection'); };
@@ -69,6 +95,10 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
   await page.click('#id_Set');
   await page.locator('#time:visible').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'fi');
+  await page.click('#pause');
+  await page.waitForFunction(async () => !(await chrome.alarms.get('alarm_001')));
+  await page.click('#pause');
+  await page.waitForFunction(async () => !!(await chrome.alarms.get('alarm_001')));
   const initial = await storage();
   await page.click('#editInterval');
   await page.fill('#id_Sec', '8');
@@ -96,6 +126,7 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
   await alert.keyboard.press('Enter');
   await alert.keyboard.press('Space');
   assert.equal((await storage()).alertPending, true);
+  await page.click('#settingsBtn');
   await page.selectOption('#languageSelect', 'de');
   await alert.waitForFunction(() => document.documentElement.lang === 'de');
   await worker.evaluate(() => {
@@ -110,9 +141,10 @@ test('packaged reminder lifecycle, recovery, preferences and toolbar layout', { 
   }
   await worker.evaluate(() => { chrome.alarms.create = globalThis.originalCreate; });
   await alert.click('#snooze');
-  await page.locator('#time:visible').waitFor();
+  await page.waitForFunction(async () => (await chrome.storage.local.get('snoozed')).snoozed);
   assert.equal((await storage()).delayMinutes, 5);
   await page.locator('#soundEnabled').check();
+  await page.click('#back');
   // Bring the next reminder forward after exercising one actual alarm.
   await browser.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.reject(Error('Playback blocked')); });
   const next = browser.waitForEvent('page');

@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Stay hydrated with regular water reminders"
   },
-  "actionError": { "message": "Couldn’t update your reminder. Please try again." },
-  "howOften": { "message": "Water reminders" },
-  "custom": { "message": "Custom interval" },
-  "minutesPlaceholder": { "message": "Minutes" },
-  "startReminders": { "message": "Start reminders" },
-  "nextReminderIn": { "message": "Next reminder in" },
-  "stopReminders": { "message": "Stop reminders" },
+  "actionError": {
+    "message": "Couldn’t update your reminder. Please try again."
+  },
+  "howOften": {
+    "message": "Water reminders"
+  },
+  "custom": {
+    "message": "Custom interval"
+  },
+  "minutesPlaceholder": {
+    "message": "Minutes"
+  },
+  "startReminders": {
+    "message": "Start reminders"
+  },
+  "nextReminderIn": {
+    "message": "Next reminder in"
+  },
+  "stopReminders": {
+    "message": "Stop reminders"
+  },
   "repeatsEvery": {
     "message": "Every $1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "Use a whole number from $1 to $2.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "Time to hydrate!" },
-  "didYouDrink": { "message": "Did you drink your water?" },
-  "drankWater": { "message": "I drank water!" },
-  "playSound": { "message": "Play reminder sound" },
-  "language": { "message": "Language" },
-  "dueHint": { "message": "Your reminder is waiting" },
-  "showReminder": { "message": "Show reminder" },
-  "snooze5": { "message": "Snooze 5 min" },
+  "timeToHydrate": {
+    "message": "Time to hydrate!"
+  },
+  "didYouDrink": {
+    "message": "Did you drink your water?"
+  },
+  "drankWater": {
+    "message": "I drank water!"
+  },
+  "playSound": {
+    "message": "Play reminder sound"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "dueHint": {
+    "message": "Your reminder is waiting"
+  },
+  "showReminder": {
+    "message": "Show reminder"
+  },
   "nextAt": {
     "message": "Next at $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "3:45 PM" }
+      "1": {
+        "content": "$1",
+        "example": "3:45 PM"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 minutes",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "Sound could not play. Try again."
+  },
+  "week": {
+    "message": "Week"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "today": {
+    "message": "Water today"
+  },
+  "goal": {
+    "message": "Daily goal"
+  },
+  "serving": {
+    "message": "Glass size"
+  },
+  "log": {
+    "message": "Log"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "welcome": {
+    "message": "Log each glass here. Set your goal in Settings and start reminders below."
+  },
+  "gotIt": {
+    "message": "Got it"
+  },
+  "streak": {
+    "message": "Goal streak (days)"
+  },
+  "local": {
+    "message": "Saved only on this device."
+  },
+  "unit": {
+    "message": "Volume unit"
+  },
+  "hours": {
+    "message": "Limit reminder hours"
+  },
+  "from": {
+    "message": "From"
+  },
+  "until": {
+    "message": "Until"
+  },
+  "snooze": {
+    "message": "Snooze"
+  },
+  "native": {
+    "message": "Chrome notifications"
+  },
+  "systemHint": {
+    "message": "Click a notification to log water. System settings control its sound."
+  },
+  "tone": {
+    "message": "Sound"
+  },
+  "classic": {
+    "message": "Classic"
+  },
+  "drop": {
+    "message": "Droplet"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "note": {
+    "message": "Personal message"
+  },
+  "preview": {
+    "message": "Preview reminder"
+  },
+  "theme": {
+    "message": "Appearance"
+  },
+  "auto": {
+    "message": "System"
+  },
+  "dark": {
+    "message": "Dark"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "paused": {
+    "message": "Paused"
+  },
+  "outside": {
+    "message": "Resuming in"
+  },
+  "snoozed": {
+    "message": "Snoozed · next reminder in"
+  },
+  "invalidHours": {
+    "message": "Choose different start and end times."
+  },
+  "denied": {
+    "message": "Notifications unavailable. Window reminders are active."
   }
 }

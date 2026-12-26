@@ -2,7 +2,7 @@ let countdownInterval = null;
 let currentPeriodMinutes = null;
 let isDue = false;
 let editing = false;
-const soundToggle = document.getElementById("soundEnabled");
+
 const cancelEdit = document.getElementById("cancelEdit");
 const editHint = document.getElementById("editHint");
 
@@ -93,7 +93,14 @@ function updateProgressRing(scheduledTime, periodMinutes) {
 }
 
 function updateCountdown(scheduledTime, periodMinutes) {
-  timeEl.textContent = formatRemaining(scheduledTime);
+  const paused = latestState.pausedMs;
+  const deferred = latestState.requestedAt && scheduledTime > latestState.requestedAt + 1000;
+  const status = paused ? "paused" : deferred ? "outside" : latestState.snoozed ? "snoozed" : "nextReminderIn";
+  countdownSectionEl.querySelector("h2").textContent = t(status);
+  document.getElementById("pause").textContent = t(paused ? "resume" : "pause");
+  document.getElementById("editInterval").classList.toggle("hidden", !!paused);
+  timeEl.textContent = formatRemaining(paused ? Date.now() + paused : scheduledTime);
+  nextAtEl.hidden = !!paused;
   nextAtEl.textContent = t("nextAt", formatClockTime(scheduledTime));
   updateProgressRing(scheduledTime, periodMinutes);
 }
@@ -143,7 +150,7 @@ let renderVersion = 0;
 
 async function syncUIFromStorage() {
   const version = ++renderVersion;
-  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes"]);
+  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes", "pausedMs", "snoozed", "requestedAt"]);
   const minutes = validateMinutes(state.intervalMinutes);
   if (minutes && !state.alertPending && !Number.isFinite(state.dueAt)) {
     state.dueAt = (await chrome.alarms.get(ALARM_ID))?.scheduledTime;
@@ -173,7 +180,7 @@ async function syncUIFromStorage() {
     }
   }
   if (previousFocus.closest(".hidden")) {
-    (minutes ? (state.alertPending ? ackBtn : countdownSectionEl.querySelector("h2")) : inputEl).focus();
+    (minutes ? (state.alertPending ? dueSectionEl.querySelector("h2") : countdownSectionEl.querySelector("h2")) : inputEl).focus();
   }
 }
 
@@ -259,7 +266,6 @@ cancelEdit.addEventListener("click", async () => {
   await syncUIFromStorage();
   document.getElementById("editInterval").focus();
 });
-soundToggle.addEventListener("change", () => chrome.storage.local.set({ soundEnabled: soundToggle.checked }));
 document.addEventListener("languagechange", refreshDynamicText);
 languageSelect.addEventListener("change", () => {
   setLanguage(languageSelect.value);
@@ -267,8 +273,7 @@ languageSelect.addEventListener("change", () => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes.soundEnabled) soundToggle.checked = changes.soundEnabled.newValue !== false;
-  if (changes.intervalMinutes || changes.alertPending || changes.dueAt) {
+  if (changes.intervalMinutes || changes.alertPending || changes.dueAt || changes.pausedMs || changes.snoozed) {
     syncUIFromStorage();
   }
 });
@@ -277,9 +282,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
   await initI18n();
   applyI18n();
   populateLanguageSelect();
+  await initDashboard();
   refreshDynamicText();
   const stored = await chrome.storage.local.get(["intervalMinutes", "preferredMinutes", "soundEnabled"]);
-  soundToggle.checked = stored.soundEnabled !== false;
   const initial = validateMinutes(stored.intervalMinutes) || validateMinutes(stored.preferredMinutes) || 30;
   selectChip(initial);
   inputEl.value = initial;

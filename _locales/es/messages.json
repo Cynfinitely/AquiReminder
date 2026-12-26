@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Mantente hidratado con recordatorios regulares de agua"
   },
-  "actionError": { "message": "No se pudo actualizar el recordatorio. Inténtalo de nuevo." },
-  "howOften": { "message": "Recordatorios para beber agua" },
-  "custom": { "message": "Intervalo personalizado" },
-  "minutesPlaceholder": { "message": "Minutos" },
-  "startReminders": { "message": "Iniciar recordatorios" },
-  "nextReminderIn": { "message": "Próximo recordatorio en" },
-  "stopReminders": { "message": "Detener recordatorios" },
+  "actionError": {
+    "message": "No se pudo actualizar el recordatorio. Inténtalo de nuevo."
+  },
+  "howOften": {
+    "message": "Recordatorios para beber agua"
+  },
+  "custom": {
+    "message": "Intervalo personalizado"
+  },
+  "minutesPlaceholder": {
+    "message": "Minutos"
+  },
+  "startReminders": {
+    "message": "Iniciar recordatorios"
+  },
+  "nextReminderIn": {
+    "message": "Próximo recordatorio en"
+  },
+  "stopReminders": {
+    "message": "Detener recordatorios"
+  },
   "repeatsEvery": {
     "message": "Cada $1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "Introduce un número entero entre $1 y $2.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "¡Hora de hidratarse!" },
-  "didYouDrink": { "message": "¿Ya tomaste agua?" },
-  "drankWater": { "message": "¡Tomé agua!" },
-  "playSound": { "message": "Reproducir sonido de recordatorio" },
-  "language": { "message": "Idioma" },
-  "dueHint": { "message": "Tu recordatorio está esperando" },
-  "showReminder": { "message": "Mostrar recordatorio" },
-  "snooze5": { "message": "Posponer 5 min" },
+  "timeToHydrate": {
+    "message": "¡Hora de hidratarse!"
+  },
+  "didYouDrink": {
+    "message": "¿Ya tomaste agua?"
+  },
+  "drankWater": {
+    "message": "¡Tomé agua!"
+  },
+  "playSound": {
+    "message": "Reproducir sonido de recordatorio"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "dueHint": {
+    "message": "Tu recordatorio está esperando"
+  },
+  "showReminder": {
+    "message": "Mostrar recordatorio"
+  },
   "nextAt": {
     "message": "Próximo a las $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "15:45" }
+      "1": {
+        "content": "$1",
+        "example": "15:45"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 minutos",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 min",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "No se pudo reproducir el sonido. Inténtalo de nuevo."
+  },
+  "week": {
+    "message": "Semana"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "back": {
+    "message": "Volver"
+  },
+  "today": {
+    "message": "Agua de hoy"
+  },
+  "goal": {
+    "message": "Meta diaria"
+  },
+  "serving": {
+    "message": "Tamaño del vaso"
+  },
+  "log": {
+    "message": "Añadir"
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "welcome": {
+    "message": "Registra cada vaso aquí. Fija tu meta en Ajustes e inicia los recordatorios abajo."
+  },
+  "gotIt": {
+    "message": "Entendido"
+  },
+  "streak": {
+    "message": "Racha (días)"
+  },
+  "local": {
+    "message": "Solo se guarda en este dispositivo."
+  },
+  "unit": {
+    "message": "Unidad de volumen"
+  },
+  "hours": {
+    "message": "Limitar horario"
+  },
+  "from": {
+    "message": "Desde"
+  },
+  "until": {
+    "message": "Hasta"
+  },
+  "snooze": {
+    "message": "Posponer"
+  },
+  "native": {
+    "message": "Notificaciones de Chrome"
+  },
+  "systemHint": {
+    "message": "Pulsa para abrir el aviso. El sistema controla el sonido."
+  },
+  "tone": {
+    "message": "Sonido"
+  },
+  "classic": {
+    "message": "Clásico"
+  },
+  "drop": {
+    "message": "Gota"
+  },
+  "volume": {
+    "message": "Volumen"
+  },
+  "note": {
+    "message": "Mensaje personal"
+  },
+  "preview": {
+    "message": "Ver recordatorio"
+  },
+  "theme": {
+    "message": "Apariencia"
+  },
+  "auto": {
+    "message": "Sistema"
+  },
+  "dark": {
+    "message": "Oscuro"
+  },
+  "light": {
+    "message": "Claro"
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "resume": {
+    "message": "Reanudar"
+  },
+  "paused": {
+    "message": "En pausa"
+  },
+  "outside": {
+    "message": "Se reanuda en"
+  },
+  "snoozed": {
+    "message": "Pospuesto · aviso en"
+  },
+  "invalidHours": {
+    "message": "Elige horas distintas."
+  },
+  "denied": {
+    "message": "Notificaciones no disponibles. Se usarán ventanas."
   }
 }
