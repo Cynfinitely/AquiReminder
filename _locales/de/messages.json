@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Bleib hydriert mit regelmäßigen Wasser-Erinnerungen"
   },
-  "actionError": { "message": "Die Erinnerung konnte nicht aktualisiert werden. Versuche es erneut." },
-  "howOften": { "message": "Trinkerinnerungen" },
-  "custom": { "message": "Eigenes Intervall" },
-  "minutesPlaceholder": { "message": "Minuten" },
-  "startReminders": { "message": "Erinnerungen starten" },
-  "nextReminderIn": { "message": "Nächste Erinnerung in" },
-  "stopReminders": { "message": "Erinnerungen stoppen" },
+  "actionError": {
+    "message": "Die Erinnerung konnte nicht aktualisiert werden. Versuche es erneut."
+  },
+  "howOften": {
+    "message": "Trinkerinnerungen"
+  },
+  "custom": {
+    "message": "Eigenes Intervall"
+  },
+  "minutesPlaceholder": {
+    "message": "Minuten"
+  },
+  "startReminders": {
+    "message": "Erinnerungen starten"
+  },
+  "nextReminderIn": {
+    "message": "Nächste Erinnerung in"
+  },
+  "stopReminders": {
+    "message": "Erinnerungen stoppen"
+  },
   "repeatsEvery": {
     "message": "Alle $1 Min.",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "Gib eine ganze Zahl von $1 bis $2 ein.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "Zeit zum Trinken!" },
-  "didYouDrink": { "message": "Hast du Wasser getrunken?" },
-  "drankWater": { "message": "Ich habe Wasser getrunken!" },
-  "playSound": { "message": "Erinnerungston abspielen" },
-  "language": { "message": "Sprache" },
-  "dueHint": { "message": "Deine Erinnerung wartet" },
-  "showReminder": { "message": "Erinnerung zeigen" },
-  "snooze5": { "message": "5 Min. später" },
+  "timeToHydrate": {
+    "message": "Zeit zum Trinken!"
+  },
+  "didYouDrink": {
+    "message": "Hast du Wasser getrunken?"
+  },
+  "drankWater": {
+    "message": "Ich habe Wasser getrunken!"
+  },
+  "playSound": {
+    "message": "Erinnerungston abspielen"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "dueHint": {
+    "message": "Deine Erinnerung wartet"
+  },
+  "showReminder": {
+    "message": "Erinnerung zeigen"
+  },
   "nextAt": {
     "message": "Nächste um $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "15:45" }
+      "1": {
+        "content": "$1",
+        "example": "15:45"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 Minuten",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 Min",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "Der Ton konnte nicht abgespielt werden. Versuche es erneut."
+  },
+  "week": {
+    "message": "Woche"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "today": {
+    "message": "Wasser heute"
+  },
+  "goal": {
+    "message": "Tagesziel"
+  },
+  "serving": {
+    "message": "Glasgröße"
+  },
+  "log": {
+    "message": "Eintragen"
+  },
+  "undo": {
+    "message": "Zurück"
+  },
+  "welcome": {
+    "message": "Trage jedes Glas hier ein. Lege dein Ziel in den Einstellungen fest und starte unten die Erinnerungen."
+  },
+  "gotIt": {
+    "message": "OK"
+  },
+  "streak": {
+    "message": "Zielserie (Tage)"
+  },
+  "local": {
+    "message": "Nur auf diesem Gerät gespeichert."
+  },
+  "unit": {
+    "message": "Volumeneinheit"
+  },
+  "hours": {
+    "message": "Zeiten begrenzen"
+  },
+  "from": {
+    "message": "Von"
+  },
+  "until": {
+    "message": "Bis"
+  },
+  "snooze": {
+    "message": "Verschieben"
+  },
+  "native": {
+    "message": "Chrome-Benachrichtigungen"
+  },
+  "systemHint": {
+    "message": "Zum Eintragen auf die Nachricht klicken. Das System regelt den Ton."
+  },
+  "tone": {
+    "message": "Klang"
+  },
+  "classic": {
+    "message": "Klassisch"
+  },
+  "drop": {
+    "message": "Tropfen"
+  },
+  "volume": {
+    "message": "Lautstärke"
+  },
+  "note": {
+    "message": "Persönliche Nachricht"
+  },
+  "preview": {
+    "message": "Vorschau"
+  },
+  "theme": {
+    "message": "Darstellung"
+  },
+  "auto": {
+    "message": "System"
+  },
+  "dark": {
+    "message": "Dunkel"
+  },
+  "light": {
+    "message": "Hell"
+  },
+  "pause": {
+    "message": "Pausieren"
+  },
+  "resume": {
+    "message": "Fortsetzen"
+  },
+  "paused": {
+    "message": "Pausiert"
+  },
+  "outside": {
+    "message": "Weiter in"
+  },
+  "snoozed": {
+    "message": "Verschoben · Erinnerung in"
+  },
+  "invalidHours": {
+    "message": "Wähle unterschiedliche Zeiten."
+  },
+  "denied": {
+    "message": "Benachrichtigungen nicht verfügbar. Fenster sind aktiv."
   }
 }

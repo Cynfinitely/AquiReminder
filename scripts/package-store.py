@@ -9,7 +9,7 @@ manifest = json.loads((root / "manifest.json").read_text())
 assets = {
     "manifest.json", manifest["action"]["default_popup"],
     manifest["background"]["service_worker"], "alert.html", "alert.js",
-    "popup.js", "i18n.js", "constants.js", "styles.css", "drop.png", "alert.mp3",
+    "popup.js", "i18n.js", "constants.js", "styles.css", "drop.wav", "alert.mp3",
     *manifest["icons"].values(), *manifest["action"]["default_icon"].values(),
 }
 for language in re.findall(r'code: "([a-z]+)"', (root / "i18n.js").read_text()):

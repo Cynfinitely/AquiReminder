@@ -1,12 +1,10 @@
 # AquiReminder
 
-This project is a Chrome extension named "AquiReminder" designed to remind users to stay hydrated by drinking water at regular intervals. The extension allows users to set a timer for a specified number of minutes. Once the timer is set, it runs in the background, even if the popup is closed. When the timer expires, an alert window pops up with a reminder message and a sound notification, prompting the user to drink water. The alert window is designed to be attention-grabbing, ensuring that the user doesn't miss the reminder.
-
-The extension uses various Chrome APIs, including alarms for setting up reminders, storage for persisting the timer state, and windows for creating the alert popup. The project is structured into several key files: a manifest file for defining the extension's metadata, a background script for handling alarms, a popup script for managing user interactions, and HTML files for the user interface.
-
-"AquiReminder" is a simple yet effective tool for promoting regular water intake, contributing to better health and well-being for its users.
-
 [Install AquiReminder from the Chrome Web Store](https://chromewebstore.google.com/detail/aquireminder/hldalhacphicadobkjkjlnaojdeipmbe).
+
+Choose a reminder interval and log water directly from the toolbar. **I drank water!** records one serving and restarts the timer. **Snooze** delays the reminder without logging a drink. Pause preserves the remaining time. **Week** shows the last seven days and your goal streak.
+
+In **Settings**, choose a daily goal and serving size in millilitres or US fluid ounces. Set reminder hours, pick a sound, preview a message, or enable optional Chrome notifications. The system controls native notification sounds. Your progress stays on this device.
 
 ## Development installation (unpacked)
 
@@ -14,11 +12,11 @@ The extension uses various Chrome APIs, including alarms for setting up reminder
 2. Click **Load unpacked** and select this folder.
 3. Pin AquiReminder and pick an interval (1–480 minutes).
 
-When a reminder is due the toolbar icon shows `!`. Choose **I drank water!** to start the next interval, or **Snooze 5 min**.
+When a reminder is due the toolbar icon shows `!`. Choose **I drank water!** to start the next interval, or snooze for your selected duration.
 
 ## Development
 
-The extension has no build step. `package.json` only holds dev tooling (git hooks and checks); `npm install` once to enable the hooks.
+The extension has no build step. `package.json` only holds dev tooling (git hooks, checks and browser tests); `npm install` once to enable the hooks.
 
 - `npm run check:locales` — validates `manifest.json` and that every locale has the same keys as `en`.
 - Agent and contributor rules: [`AGENTS.md`](AGENTS.md).

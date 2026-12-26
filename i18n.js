@@ -123,3 +123,12 @@ async function sendReminderAction(request) {
   }
   feedback.textContent = t("actionError");
 }
+
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme === "auto" ? (systemDark.matches ? "dark" : "light") : theme;
+}
+systemDark.addEventListener("change", async () => {
+  const { theme } = await chrome.storage.local.get("theme");
+  applyTheme(theme || "auto");
+});

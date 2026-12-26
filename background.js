@@ -31,52 +31,123 @@ async function closeAlert() {
   if (win) await chrome.windows.remove(win.id).catch(() => {});
 }
 
-async function schedule(intervalMinutes, delayMinutes) {
-  const dueAt = Date.now() + delayMinutes * 60000;
+const notificationId = "water";
+
+function logEntry(state, undo = false) {
+  const today = localDay();
+  const days = { ...state.days };
+  const entry = days[today] || { total: 0 };
+  const total = undo ? entry.total - (entry.last || 0) : entry.total + state.serving;
+  days[today] = { total: Math.max(0, total), last: undo ? 0 : state.serving, goal: state.goal };
+  return days;
+}
+
+async function clearNotice() {
+  if (chrome.notifications) await chrome.notifications.clear(notificationId).catch(() => {});
+  await closeAlert();
+}
+
+async function schedule(intervalMinutes, delayMinutes, options = {}) {
+  const settings = { ...defaults, ...await chrome.storage.local.get(null), ...options.patch };
+  const requestedAt = options.requestedAt ?? Date.now() + delayMinutes * 60000;
+  const dueAt = nextAllowed(Math.max(requestedAt, Date.now()), settings);
   const previous = await chrome.alarms.get(ALARM_ID);
   await chrome.alarms.create(ALARM_ID, { when: dueAt });
   try {
-    await chrome.storage.local.set({ intervalMinutes, preferredMinutes: intervalMinutes, delayMinutes, dueAt, alertPending: false });
+    await chrome.storage.local.set({
+      intervalMinutes, preferredMinutes: intervalMinutes, delayMinutes, dueAt,
+      requestedAt, alertPending: false, pausedMs: null, snoozed: false, ...options.patch,
+    });
   } catch (error) {
     if (previous) await chrome.alarms.create(ALARM_ID, { when: previous.scheduledTime });
     else await chrome.alarms.clear(ALARM_ID);
     throw error;
   }
   await setBadge(false);
+  await clearNotice();
 }
 
-async function markDue() {
-  await chrome.storage.local.set({ alertPending: true });
-  await setBadge(true);
+async function deliver(state) {
+  if (state.native && chrome.notifications) {
+    try {
+      const language = typeof state.language === "string" ? state.language : chrome.i18n.getUILanguage();
+      const code = language.split("-")[0];
+      const locale = ["en","de","fr","es","fi","tr"].includes(code) ? code : "en";
+      const response = await fetch(chrome.runtime.getURL("_locales/" + locale + "/messages.json"));
+      const dictionary = await response.json();
+      await chrome.notifications.create(notificationId, {
+        type: "basic", title: "AquiReminder", iconUrl: "icons/128.png",
+        message: state.note || dictionary.timeToHydrate.message, silent: !state.soundEnabled,
+      });
+      return;
+    } catch (error) {
+      console.warn("Notification unavailable", error);
+    }
+  }
   await showAlert();
 }
 
+async function markDue() {
+  const state = { ...defaults, ...await chrome.storage.local.get(null) };
+  const now = Date.now();
+  if (nextAllowed(now, state) > now) {
+    return schedule(state.intervalMinutes, state.delayMinutes || state.intervalMinutes, {
+      requestedAt: now, patch: { snoozed: !!state.snoozed },
+    });
+  }
+  await chrome.storage.local.set({ alertPending: true });
+  await setBadge(true);
+  await deliver(state);
+}
+
 async function handleMessage(request) {
-  if (request.action === "setAlarm") {
-    const minutes = validateMinutes(request.minutes);
-    if (minutes === null) return;
-    await schedule(minutes, minutes);
-    await closeAlert();
-    return;
-  }
-  if (request.action === "clearAlarm") {
-    const { intervalMinutes } = await chrome.storage.local.get("intervalMinutes");
-    const minutes = validateMinutes(intervalMinutes);
-    if (minutes) await chrome.storage.local.set({ preferredMinutes: minutes });
-    await chrome.storage.local.remove(["intervalMinutes", "delayMinutes", "dueAt", "alertPending", "alertWindowId"]);
-    await chrome.alarms.clear(ALARM_ID);
-    await setBadge(false);
-    await closeAlert();
-    return;
-  }
-  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending"]);
+  const state = { ...defaults, ...await chrome.storage.local.get(null) };
   const minutes = validateMinutes(state.intervalMinutes);
-  if (!state.alertPending || minutes === null) return;
-  if (request.action === "reopenAlert") {
-    await showAlert();
-  } else if (["acknowledgeReminder", "snoozeReminder"].includes(request.action)) {
-    await schedule(minutes, request.action === "snoozeReminder" ? SNOOZE_MINUTES : minutes);
-    await closeAlert();
+  const delay = validateMinutes(state.delayMinutes) || minutes;
+  const patch = { snoozed: !!state.snoozed };
+  switch (request.action) {
+    case "log":
+    case "undo":
+      return chrome.storage.local.set({ days: logEntry(state, request.action === "undo") });
+    case "hours": {
+      const { hours, start, end } = request;
+      if (![start, end].every(time => /^([01]\d|2[0-3]):[0-5]\d$/.test(time)) ||
+          (hours && start === end)) throw Error("Invalid hours");
+      const changes = { hours, start, end };
+      if (!minutes || state.pausedMs) return chrome.storage.local.set(changes);
+      const now = Date.now();
+      if (state.alertPending && nextAllowed(now, changes) === now) return chrome.storage.local.set(changes);
+      return schedule(minutes, delay, {
+        requestedAt: state.requestedAt || state.dueAt || now, patch: { ...patch, ...changes },
+      });
+    }
+    case "setAlarm": {
+      const value = validateMinutes(request.minutes);
+      if (!value) throw Error("Invalid interval");
+      return schedule(value, value);
+    }
+    case "clearAlarm":
+      if (minutes) await chrome.storage.local.set({ preferredMinutes: minutes });
+      await chrome.storage.local.remove(["intervalMinutes", "delayMinutes", "dueAt", "alertPending",
+        "alertWindowId", "pausedMs", "requestedAt", "snoozed"]);
+      await chrome.alarms.clear(ALARM_ID);
+      await setBadge(false);
+      return clearNotice();
+    case "pause":
+      if (!minutes || state.alertPending || state.pausedMs) return;
+      await chrome.storage.local.set({ pausedMs: Math.max(1000, (state.requestedAt || state.dueAt) - Date.now()) });
+      return chrome.alarms.clear(ALARM_ID);
+    case "resume":
+      if (!minutes || !state.pausedMs) return;
+      return schedule(minutes, delay, { requestedAt: Date.now() + state.pausedMs, patch });
+  }
+  if (!state.alertPending || !minutes) return;
+  if (request.action === "reopenAlert") return showAlert();
+  if (request.action === "snoozeReminder") {
+    return schedule(minutes, state.snooze, { patch: { snoozed: true } });
+  }
+  if (request.action === "acknowledgeReminder") {
+    return schedule(minutes, minutes, { patch: { days: logEntry(state) } });
   }
 }
 
@@ -95,23 +166,36 @@ chrome.runtime.onMessage.addListener((request, sender, respond) => {
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name !== ALARM_ID) return;
   enqueue(async () => {
-    const state = await chrome.storage.local.get(["intervalMinutes", "dueAt", "alertPending"]);
-    if (!validateMinutes(state.intervalMinutes) || state.alertPending || state.dueAt > Date.now()) return;
+    const state = await chrome.storage.local.get(null);
+    if (!validateMinutes(state.intervalMinutes) || state.pausedMs || state.alertPending || state.dueAt > Date.now()) return;
     await markDue();
   });
 });
 
 async function repairSchedule() {
-  const state = await chrome.storage.local.get(["intervalMinutes", "alertPending", "dueAt", "delayMinutes"]);
+  const state = { ...defaults, ...await chrome.storage.local.get(null) };
   const minutes = validateMinutes(state.intervalMinutes);
   await setBadge(Boolean(minutes && state.alertPending));
-  if (!minutes) return;
-  if (state.alertPending) return showAlert();
+  if (!minutes || state.pausedMs) return chrome.alarms.clear(ALARM_ID);
+  if (state.alertPending) return markDue();
   const alarm = await chrome.alarms.get(ALARM_ID);
-  const dueAt = Number.isFinite(state.dueAt) && state.dueAt > 0 ? state.dueAt : (alarm?.scheduledTime || Date.now() + minutes * 60000);
+  const dueAt = Number.isFinite(state.dueAt) && state.dueAt > 0
+    ? state.dueAt : (alarm?.scheduledTime || Date.now() + minutes * 60000);
   if (dueAt <= Date.now()) return markDue();
-  await chrome.storage.local.set({ dueAt, delayMinutes: validateMinutes(state.delayMinutes) || minutes });
-  if (alarm?.scheduledTime !== dueAt) await chrome.alarms.create(ALARM_ID, { when: dueAt });
+  const when = nextAllowed(dueAt, state);
+  if (alarm?.scheduledTime !== when) await chrome.alarms.create(ALARM_ID, { when });
+  await chrome.storage.local.set({ dueAt: when, delayMinutes: validateMinutes(state.delayMinutes) || minutes });
 }
+
+function bindNotifications() {
+  chrome.notifications?.onClicked.addListener(id => {
+    if (id === notificationId) enqueue(() => handleMessage({ action: "reopenAlert" }));
+  });
+}
+bindNotifications();
+chrome.permissions.onAdded.addListener(bindNotifications);
 chrome.runtime.onStartup.addListener(() => enqueue(repairSchedule));
-chrome.runtime.onInstalled.addListener(() => enqueue(repairSchedule));
+chrome.runtime.onInstalled.addListener(details => enqueue(async () => {
+  if (details.reason === "install") await chrome.storage.local.set({ welcome: true });
+  await repairSchedule();
+}));

@@ -1,53 +1,103 @@
 {
-  "extName": { "message": "AquiReminder" },
+  "extName": {
+    "message": "AquiReminder"
+  },
   "extDescription": {
     "message": "Düzenli su hatırlatıcılarıyla hidrasyonunuzu koruyun"
   },
-  "actionError": { "message": "Hatırlatıcı güncellenemedi. Tekrar deneyin." },
-  "howOften": { "message": "Su hatırlatıcıları" },
-  "custom": { "message": "Özel aralık" },
-  "minutesPlaceholder": { "message": "Dakika" },
-  "startReminders": { "message": "Hatırlatıcıları başlat" },
-  "nextReminderIn": { "message": "Sonraki hatırlatmaya" },
-  "stopReminders": { "message": "Hatırlatıcıları durdur" },
+  "actionError": {
+    "message": "Hatırlatıcı güncellenemedi. Tekrar deneyin."
+  },
+  "howOften": {
+    "message": "Su hatırlatıcıları"
+  },
+  "custom": {
+    "message": "Özel aralık"
+  },
+  "minutesPlaceholder": {
+    "message": "Dakika"
+  },
+  "startReminders": {
+    "message": "Hatırlatıcıları başlat"
+  },
+  "nextReminderIn": {
+    "message": "Sonraki hatırlatmaya"
+  },
+  "stopReminders": {
+    "message": "Hatırlatıcıları durdur"
+  },
   "repeatsEvery": {
     "message": "$1 dakikada bir",
     "placeholders": {
-      "1": { "content": "$1", "example": "30" }
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "validationError": {
     "message": "$1 ile $2 arasında bir tam sayı girin.",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
-  "timeToHydrate": { "message": "Su içme zamanı!" },
-  "didYouDrink": { "message": "Su içtin mi?" },
-  "drankWater": { "message": "Su içtim!" },
-  "playSound": { "message": "Hatırlatma sesini çal" },
-  "language": { "message": "Dil" },
-  "dueHint": { "message": "Hatırlatıcınız bekliyor" },
-  "showReminder": { "message": "Hatırlatıcıyı göster" },
-  "snooze5": { "message": "5 dk ertele" },
+  "timeToHydrate": {
+    "message": "Su içme zamanı!"
+  },
+  "didYouDrink": {
+    "message": "Su içtin mi?"
+  },
+  "drankWater": {
+    "message": "Su içtim!"
+  },
+  "playSound": {
+    "message": "Hatırlatma sesini çal"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "dueHint": {
+    "message": "Hatırlatıcınız bekliyor"
+  },
+  "showReminder": {
+    "message": "Hatırlatıcıyı göster"
+  },
   "nextAt": {
     "message": "Sonraki: $1",
     "placeholders": {
-      "1": { "content": "$1", "example": "15:45" }
+      "1": {
+        "content": "$1",
+        "example": "15:45"
+      }
     }
   },
   "rangeHint": {
     "message": "$1–$2 dakika",
     "placeholders": {
-      "1": { "content": "$1", "example": "1" },
-      "2": { "content": "$2", "example": "480" }
+      "1": {
+        "content": "$1",
+        "example": "1"
+      },
+      "2": {
+        "content": "$2",
+        "example": "480"
+      }
     }
   },
   "presetMinutes": {
     "message": "$1 dk",
     "placeholders": {
-      "1": { "content": "$1", "example": "15" }
+      "1": {
+        "content": "$1",
+        "example": "15"
+      }
     }
   },
   "soundEnabled": {
@@ -67,5 +117,113 @@
   },
   "soundError": {
     "message": "Ses çalınamadı. Tekrar deneyin."
+  },
+  "week": {
+    "message": "Hafta"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "today": {
+    "message": "Bugünkü su"
+  },
+  "goal": {
+    "message": "Günlük hedef"
+  },
+  "serving": {
+    "message": "Bardak boyutu"
+  },
+  "log": {
+    "message": "Ekle"
+  },
+  "undo": {
+    "message": "Geri al"
+  },
+  "welcome": {
+    "message": "Her bardağı buraya ekleyin. Ayarlardan hedef belirleyin ve aşağıdan hatırlatmaları başlatın."
+  },
+  "gotIt": {
+    "message": "Tamam"
+  },
+  "streak": {
+    "message": "Hedef serisi (gün)"
+  },
+  "local": {
+    "message": "Yalnızca bu cihazda saklanır."
+  },
+  "unit": {
+    "message": "Hacim birimi"
+  },
+  "hours": {
+    "message": "Saatleri sınırla"
+  },
+  "from": {
+    "message": "Başlangıç"
+  },
+  "until": {
+    "message": "Bitiş"
+  },
+  "snooze": {
+    "message": "Ertele"
+  },
+  "native": {
+    "message": "Chrome bildirimleri"
+  },
+  "systemHint": {
+    "message": "Bildirime tıklayıp hatırlatmayı açın. Sesi sistem yönetir."
+  },
+  "tone": {
+    "message": "Ses"
+  },
+  "classic": {
+    "message": "Klasik"
+  },
+  "drop": {
+    "message": "Damla"
+  },
+  "volume": {
+    "message": "Ses seviyesi"
+  },
+  "note": {
+    "message": "Kişisel mesaj"
+  },
+  "preview": {
+    "message": "Hatırlatmayı önizle"
+  },
+  "theme": {
+    "message": "Görünüm"
+  },
+  "auto": {
+    "message": "Sistem"
+  },
+  "dark": {
+    "message": "Koyu"
+  },
+  "light": {
+    "message": "Açık"
+  },
+  "pause": {
+    "message": "Duraklat"
+  },
+  "resume": {
+    "message": "Devam et"
+  },
+  "paused": {
+    "message": "Duraklatıldı"
+  },
+  "outside": {
+    "message": "Devam etmesine kalan"
+  },
+  "snoozed": {
+    "message": "Ertelendi · kalan süre"
+  },
+  "invalidHours": {
+    "message": "Farklı saatler seçin."
+  },
+  "denied": {
+    "message": "Bildirimler kullanılamıyor. Pencere hatırlatmaları etkin."
   }
 }
